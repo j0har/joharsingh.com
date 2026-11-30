@@ -1,0 +1,148 @@
+/* Project */
+.project-info {
+  margin-bottom: var(--space-5);
+  text-align: center;
+
+  .project-info__title {
+    margin: 0;
+  }
+
+  @media (max-width: $mobile) {
+    text-align: left;
+  }
+}
+
+.project-info__type {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body-med);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-small);
+  color: var(--color-label);
+}
+
+.project-info-image {
+  position: relative;
+  min-height: 240px;
+  padding-top: 56.25%;
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+
+  @media (max-width: $desktop) {
+    margin-bottom: var(--space-5);
+    padding-top: 65%;
+  }
+}
+
+// Write-up left, details right; one column below the desktop break, details first.
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: "content details";
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+  align-items: start;
+  margin-bottom: var(--space-6);
+
+  @media (max-width: $desktop) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "details" "content";
+  }
+}
+
+// A .card fills its grid area; the details box keeps its own height beside a long write-up.
+.project-details {
+  grid-area: details;
+  height: auto;
+
+  .project-details__title {
+    margin: 0 0 var(--space-3);
+  }
+
+  .card-text {
+    margin: 0 0 var(--space-4);
+  }
+}
+
+.project-facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+
+  dt {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-body-med);
+    line-height: var(--lh-ui);
+    letter-spacing: var(--ls-small);
+    color: var(--color-label);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.project-details__demo {
+  align-self: flex-start;
+}
+
+.project-content {
+  grid-area: content;
+  min-width: 0;
+  color: var(--text-color);
+
+  img, .js-reframe {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    &.lightense-open {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Next project */
+// The write-up's closing card, built from the portfolio card's parts (DESIGN → Project Page). Below 600px the image moves above the text, as on a portfolio card.
+.project-next {
+  margin-top: var(--space-6);
+}
+
+.project-next__card {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  align-items: stretch;
+
+  .card-image {
+    align-self: center;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+
+    .card-image {
+      order: -1;
+    }
+  }
+}
+
+// A column, so the card link's `margin-top: auto` sets it at the card's foot, as on a portfolio card.
+.project-next__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

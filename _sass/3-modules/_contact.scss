@@ -1,0 +1,105 @@
+/* Contact */
+.form-box {
+  max-width: var(--max-prose);
+  margin: 0 auto var(--space-7);
+
+  @media (max-width: $mobile) {
+    margin-bottom: var(--space-6);
+  }
+}
+
+.contact-head {
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin: 0;
+
+  .button {
+    align-self: flex-start;
+  }
+}
+
+// Labels stay visible above every field (DESIGN → Form Fields).
+.form__label {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-body-med);
+  line-height: var(--lh-ui);
+  color: var(--color-body);
+}
+
+.form__label-note {
+  font-weight: var(--fw-body);
+  color: var(--color-label);
+}
+
+.form__input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: $base-font-family;
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-ui);
+  color: var(--color-body);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  outline: 0;
+  background-color: var(--color-bg);
+  transition: border-color var(--dur-hover) var(--ease-standard);
+
+  // Padding drops 1px as the border thickens, so the field doesn't shift.
+  &:focus {
+    padding: 10px 13px;
+    border: 2px solid var(--color-accent);
+  }
+
+  // :user-invalid waits until the visitor has interacted, so an untouched required field shows no error.
+  &:user-invalid {
+    border-color: var(--color-error);
+  }
+}
+
+textarea.form__input {
+  min-height: 96px;
+  line-height: var(--lh-body);
+  resize: vertical;
+}
+
+// Native select chrome ignores the padding that text inputs respect, so it's stripped. The chevron sits on .form__select because a select can't hold ::after.
+select.form__input {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+
+  &:focus {
+    padding-right: 39px;
+  }
+}
+
+.form__select {
+  position: relative;
+
+  // Borders in currentColor, so forced-colours mode recolours the chevron with the text.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+}

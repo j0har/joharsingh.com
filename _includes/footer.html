@@ -1,0 +1,26 @@
+<!-- begin footer -->
+<footer class="footer">
+
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+
+        <div class="footer__inner">
+          <div class="row">
+            {% include footer-widgets/widget-info.html %}
+            {% if site.posts.size > 0 %}{% include footer-widgets/widget-recent-posts.html %}{% endif %}
+            {% include footer-widgets/widget-navigation.html %}
+          </div>
+        </div>
+
+        <div class="footer__info">
+          <p class="copyright">{{ site.time | date: '%Y' }} &copy; {{ site.data.settings.title }}{% if site.data.settings.footer_tagline %} <span class="diamond-sep" aria-hidden="true"></span> {{ site.data.settings.footer_tagline }}{% endif %}</p>
+          <button class="top" type="button"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</footer>
+<!-- end footer -->

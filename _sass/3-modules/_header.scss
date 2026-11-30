@@ -1,0 +1,214 @@
+/* Header */
+.header {
+  padding: 32px 0;
+  margin-bottom: 64px;
+
+  .header__inner {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: $desktop) {
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: $tablet) {
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: $mobile) {
+    margin-bottom: 16px;
+  }
+}
+
+/* Logo */
+.logo__link {
+  font-family: $heading-font-family;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1px;
+  transition: color .25s ease;
+}
+
+// logo.svg is outlined at 100 units per em and its viewBox holds the descenders, so its height is 1.091 of the logo size: 44px for the 40px nav logo, 35px for 32px (DESIGN → Logo Mark).
+.logo__image {
+  display: block;
+  width: auto;
+  height: 44px;
+
+  // 32px where the header is a fixed 1000px and the centred nav would crowd it (DESIGN → Logo Mark → Size Variants).
+  @media (min-width: #{$desktop + 1}) and (max-width: $wide) {
+    height: 35px;
+  }
+
+  @media (max-width: 600px) {
+    height: 35px;
+  }
+}
+
+/* Nav */
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  .nav__item {
+    margin: 0;
+  }
+}
+
+// One step above the UI size, so the nav holds its own beside the logo; the current page keeps the copper underline (DESIGN → Links).
+.nav__link {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-body-med);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-ui);
+
+  &[aria-current="page"] {
+    color: var(--color-primary);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+@media (min-width: $desktop) {
+  .main-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+// The open menu is a burgundy panel from the header to the foot of the screen: the site's one dark navigation moment (DESIGN → Dark Surfaces).
+@media (max-width: $desktop) {
+  .menu-open {
+    overflow: hidden;
+  }
+
+  // The panel spans the viewport while its links keep the logo's left edge: 50% is half the header row's width.
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    margin-left: -50vw;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    // The panel starts below the header, so its foot padding outruns the header's height and keeps the last link reachable on a short screen.
+    padding: var(--space-4) calc(50vw - 50% + #{$base-spacing-unit}) var(--space-8);
+    background-color: var(--color-dark-bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-hover) var(--ease-standard), visibility var(--dur-hover) var(--ease-standard);
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    .nav__item + .nav__item {
+      border-top: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
+    }
+  }
+
+  // On burgundy the text stays off-white on hover and on the current page: burgundy text would vanish into the ground.
+  .nav__link {
+    display: block;
+    padding: var(--space-3) 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--color-dark-text);
+    text-underline-offset: 6px;
+
+    &:hover,
+    &[aria-current="page"] {
+      color: var(--color-dark-text);
+      text-decoration-color: var(--color-accent);
+    }
+  }
+}
+
+.social-nav {
+  @media (max-width: $desktop) {
+    display: none;
+  }
+}
+
+/* Menu toggle */
+// The mobile menu toggle's hit area is 44×44px (DESIGN → Accessibility). The bars are borders in currentColor, so they survive forced-colours mode.
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-body);
+  cursor: pointer;
+
+  @media (max-width: $desktop) {
+    display: inline-flex;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.hamburger__bars {
+  position: relative;
+  width: 22px;
+  height: 14px;
+
+  span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1.5px solid currentColor;
+    transform: translateY(-50%);
+    transition: transform var(--dur-hover) var(--ease-standard), opacity var(--dur-hover) var(--ease-standard);
+
+    &:nth-child(1) {
+      transform: translateY(calc(-50% - 6px));
+    }
+
+    &:nth-child(3) {
+      transform: translateY(calc(-50% + 6px));
+    }
+  }
+}
+
+.hamburger[aria-expanded="true"] .hamburger__bars span {
+  &:nth-child(1) {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  &:nth-child(2) {
+    opacity: 0;
+  }
+
+  &:nth-child(3) {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}

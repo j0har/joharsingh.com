@@ -1,0 +1,41 @@
+/* Sections */
+.section {
+  position: relative;
+  margin: 80px 0;
+
+  .container__inner {
+    margin-bottom: -32px;
+  }
+
+  .section__info {
+    margin-bottom: 36px;
+    line-height: 1;
+  }
+
+  .section__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .section__title {
+    margin-bottom: 0;
+  }
+
+  // A lone link beside a section title keeps its copper underline at rest, so it reads as a link without colour alone, and an arrow says it leads on (DESIGN → Links).
+  .section__link {
+    font-size: var(--fs-ui);
+    font-weight: var(--fw-body-med);
+    line-height: var(--lh-ui);
+    text-decoration-color: var(--color-accent);
+  }
+
+  @media (max-width: $mobile) {
+    margin: 60px 0;
+
+    .section__info {
+      margin-bottom: 32px;
+    }
+  }
+}

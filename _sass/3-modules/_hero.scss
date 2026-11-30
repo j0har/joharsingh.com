@@ -1,0 +1,170 @@
+/* Hero */
+$hero-accent-feather: 60px;
+$hero-accent-overhang: 16px;
+
+// The accent band reaches past the column, so narrow screens would otherwise scroll sideways.
+.hero {
+  overflow-x: clip;
+}
+
+.hero__image {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  height: 460px;
+  width: 100%;
+  overflow: hidden;
+
+  .hero__image__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    &::after {
+      content: "";
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      background: var(--image-gradient);
+    }
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    height: 240px;
+  }
+}
+
+.hero__inner {
+  --hero-accent-fade: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  position: relative;
+  text-align: center;
+
+  .hero__title {
+    margin-bottom: 32px;
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    font-weight: var(--fw-display-reg);
+    color: var(--heading-font-color);
+  
+    span {
+      background: var(--text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // The accent phrase holds its own line, so wide screens can't strand "solutions." on a line of its own.
+    .hero__title__accent {
+      display: block;
+      position: relative;
+      width: fit-content;
+      margin-inline: auto;
+      font-style: italic;
+      color: var(--color-accent);
+
+      // Copper reaches only 3.44:1 on plain off-white, so any visible scene behind the word
+      // pulls it under 3:1. The band hugs the word so Selkie and the trees keep their colour.
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: (-$hero-accent-feather - $hero-accent-overhang);
+        pointer-events: none;
+        background: linear-gradient(180deg,
+          transparent,
+          var(--hero-accent-fade) $hero-accent-feather,
+          var(--hero-accent-fade) calc(100% - #{$hero-accent-feather}),
+          transparent);
+        mask-image: linear-gradient(90deg,
+          transparent,
+          #000 $hero-accent-feather,
+          #000 calc(100% - #{$hero-accent-feather}),
+          transparent);
+      }
+    }
+  }
+
+  .hero__description {
+    margin-bottom: 0;
+    font-size: 32px;
+  }
+
+  .hero__buttons {
+    margin-top: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  
+    .hero__button__left {
+      margin-right: 20px;
+    }
+  }
+
+  @media (max-width: $desktop) {
+    .hero__title {
+      margin-bottom: 20px;
+    }
+
+    .hero__description {
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: $tablet) {
+    .hero__description {
+      font-size: inherit;
+    }
+
+    .hero__buttons {
+      margin-top: 32px;
+  
+      .hero__button__left {
+        margin-right: 16px;
+      }
+    }
+  }
+
+  @media (max-width: $mobile) {
+    text-align: left;
+
+    .hero__title .hero__title__accent {
+      margin-inline: 0;
+    }
+
+    .hero__buttons {
+      justify-content: flex-start;
+      margin-top: 20px;
+      margin-bottom: -8px;
+
+      .hero__button__left {
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+
+      .hero__button__right {
+        margin-bottom: 8px;
+      }
+    }
+  }
+}
+
+// Without clip support the accent band keeps to the word's width, so nothing can overflow.
+@supports not (overflow-x: clip) {
+  .hero .hero__inner .hero__title .hero__title__accent::before {
+    inset-inline: 0;
+    mask-image: none;
+  }
+}

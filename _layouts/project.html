@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+{% assign live_projects = site.projects | sort: 'order' %}
+{% for project in live_projects %}{% if project.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
+{% assign next_index = here | plus: 1 %}
+{% if next_index >= live_projects.size %}{% assign next_index = 0 %}{% endif %}
+{% assign next_project = live_projects[next_index] %}
+
+<div class="container">
+  <article class="project-page" aria-labelledby="project-title">
+
+    <header class="project-info">
+      {% if page.subtitle %}
+      <p class="project-info__type">{{ page.subtitle }}</p>
+      {% endif %}
+      <h1 class="project-info__title" id="project-title">{{ page.title }}</h1>
+    </header>
+
+    {% if page.image %}
+    <div class="project-info-image">
+      <img class="lazy" data-src="{{site.baseurl}}{{page.image}}" alt="{{ page.image_alt | default: page.title }}">
+    </div>
+    {% endif %}
+
+    {% comment %}Details come first in the source, so below the desktop break the summary and the demo come before the write-up.{% endcomment %}
+    <div class="project-body">
+      {% include sidebar-widgets/widget-project-meta.html %}
+
+      <div class="project-content">
+        {{ content }}
+        {% if next_project and next_project.url != page.url %}
+        <nav class="project-next" aria-label="Next project">
+          <div class="card project-next__card">
+            <div class="project-next__text">
+              <span class="card-meta">Next project{% if next_project.subtitle %} · {{ next_project.subtitle }}{% endif %}</span>
+              <h2 class="card-title t-h3">{{ next_project.title }}</h2>
+              {% if next_project.summary %}
+              <p class="card-text">{{ next_project.summary }}</p>
+              {% endif %}
+              <a class="card-link" href="{{ next_project.url | relative_url }}">View project<span class="screen-reader-text">: {{ next_project.title }}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            {% if next_project.image %}
+            <img class="card-image lazy" data-src="{{ site.baseurl }}{{ next_project.image }}" alt="">
+            {% endif %}
+          </div>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+
+  </article>
+</div>

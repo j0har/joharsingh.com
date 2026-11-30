@@ -1,0 +1,70 @@
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-family: $base-font-family;
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-body-med);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-ui);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  outline: none;
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-standard), background-color var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard), opacity var(--dur-hover) var(--ease-standard);
+  color: var(--button-color);
+  background: var(--button-background-color);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &:hover {
+    color: var(--button-color-hover);
+    background: var(--button-background-hover);
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+
+  &--secondary {
+    border-color: var(--color-border);
+    color: var(--color-body);
+    background: transparent;
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-body);
+      background: transparent;
+    }
+  }
+
+  // The primary button on the dark band, where a burgundy fill would disappear into the ground.
+  &--inverse {
+    color: var(--color-primary);
+    background: var(--color-bg);
+
+    &:hover {
+      color: var(--color-primary);
+      background: var(--color-bg-secondary);
+    }
+  }
+
+  // One size and spacing for every button's icon. The markup puts no word space before the icon, so this margin is the whole gap.
+  .fa-solid {
+    margin-left: var(--space-2);
+    font-size: 0.85em;
+  }
+
+  &--middle {
+    padding: 10px 32px;
+  }
+
+  &--big {
+    display: block;
+    width: 100%;
+  }
+}

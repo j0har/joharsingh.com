@@ -1,0 +1,90 @@
+/* Subscribe */
+// The burgundy band is the site's one dark ground (DESIGN → Dark Surfaces).
+.subscribe {
+  padding: var(--space-7) 0;
+  color: var(--color-dark-text);
+  background: var(--color-dark-bg);
+
+  @media (max-width: 600px) {
+    padding: var(--space-6) 0;
+  }
+}
+
+.subscribe__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.subscribe__head {
+  flex: 1 1 320px;
+}
+
+.subscribe__title {
+  margin: 0;
+  color: var(--color-dark-text);
+}
+
+.subscribe__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--fw-display-reg);
+  color: var(--color-accent-on-dark);
+}
+
+.subscribe__intro {
+  max-width: var(--max-prose);
+  margin: var(--space-3) 0 0;
+  color: var(--color-dark-text);
+}
+
+.subscribe-form {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.subscribe-form__label {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-body-med);
+  line-height: var(--lh-ui);
+  color: var(--color-dark-text);
+}
+
+// Field and button take one height from the row's default stretch, so the row sets no align-items.
+.subscribe-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.subscribe-email {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--color-body);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  outline: 0;
+  background: var(--color-bg);
+  transition: border-color var(--dur-hover) var(--ease-standard);
+
+  // Padding drops 1px as the border thickens, so the field doesn't shift.
+  &:focus {
+    padding: 10px 13px;
+    border: 2px solid var(--color-accent);
+  }
+}
+
+.subscribe-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
