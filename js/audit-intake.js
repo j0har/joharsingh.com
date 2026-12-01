@@ -209,7 +209,6 @@
     });
 
     answers._subject = subject.dataset.subjectPrefix + form.elements.Organization.value.trim();
-    answers._replyto = form.elements.Email.value.trim();
     return answers;
   }
 })();
