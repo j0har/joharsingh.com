@@ -77,8 +77,16 @@ newsletter_settings:
 
 #-------------------------------
 # Footer Settings
-footer_description: I design user-friendly learning solutions that build capability and improve performance outcomes.
-footer_tagline: Friendly Neighbourhood Instructional Designer
+footer_description: I design training that respects people's intelligence, rewards their time, and builds the skills they need to succeed.
+
+# Links on the copyright line, each after a diamond separator
+footer_legal_links:
+  - title: "Privacy Policy"
+    url: "/privacy/"
+  - title: "Accessibility"
+    url: "/accessibility/"
+  - title: "Land Acknowledgement"
+    url: "/land-acknowledgement/"
 
 
 #-------------------------------
@@ -104,6 +112,12 @@ footer_menu_settings:
 contact:
   formspree_id: "mzdlqrel"
   description: If you'd like to team up on your next project, shoot me a message to get started. Tell me about your goals and any specific challenges you want to address.
+
+
+audit_intake:
+  formspree_id: "mbgongzg"
+
+privacy_url: "/privacy/"
 
 
 #-------------------------------

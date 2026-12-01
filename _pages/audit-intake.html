@@ -1,0 +1,227 @@
+---
+layout: page
+title: "Learning Audit: program intake"
+description: This form takes about 5 minutes.
+permalink: /audit-intake/
+noindex: true
+sitemap: false
+---
+
+{% assign intake = site.data.settings.audit_intake %}
+<div class="form-box">
+  <div class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+    <h2 class="error-summary__title" id="error-summary-title">There is a problem</h2>
+    <ul class="error-summary__list"></ul>
+  </div>
+
+  <form class="form" id="intake-form" action="{% if intake.formspree_id %}https://formspree.io/f/{{ intake.formspree_id }}{% else %}#{% endif %}" method="POST" data-sent-url="{{ '/audit-intake/sent/' | relative_url }}">
+    <input type="hidden" name="_subject" value="Learning Audit intake" data-subject-prefix="Learning Audit intake: ">
+    <input type="hidden" name="_next" value="{{ '/audit-intake/sent/' | absolute_url }}">
+
+    <section class="form__section" aria-labelledby="section-contact">
+      <h2 class="form__section-title" id="section-contact">Contact</h2>
+
+      <div class="form__group">
+        <label class="form__label" for="organization">Organization <span class="form__label-note">(required)</span></label>
+        <input class="form__input" id="organization" type="text" name="Organization" autocomplete="organization" required data-error="Enter your organization">
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="name">Name <span class="form__label-note">(required)</span></label>
+        <input class="form__input" id="name" type="text" name="Name" autocomplete="name" required data-error="Enter your name">
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="role">Role <span class="form__label-note">(required)</span></label>
+        <input class="form__input" id="role" type="text" name="Role" autocomplete="organization-title" required data-error="Enter your role">
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="email">Email <span class="form__label-note">(required)</span></label>
+        <input class="form__input" id="email" type="email" name="Email" autocomplete="email" spellcheck="false" required data-error="Enter your email address" data-error-format="Enter an email address in the correct format, like name@example.com">
+      </div>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-program">
+      <h2 class="form__section-title" id="section-program">1. Program</h2>
+
+      <div class="form__group">
+        <label class="form__label" for="program-name">Program name <span class="form__label-note">(required)</span></label>
+        <input class="form__input" id="program-name" type="text" name="Program name" required data-error="Enter the program name">
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="outcome">What should people be able to do after completing the program? <span class="form__label-note">(required)</span></label>
+        <p class="form__hint" id="outcome-hint">For example, report a privacy breach within an hour</p>
+        <textarea class="form__input form__input--short" id="outcome" name="What should people be able to do after completing the program?" rows="3" aria-describedby="outcome-hint" required data-error="Enter what people should be able to do after completing the program"></textarea>
+      </div>
+
+      <fieldset class="form__group form__fieldset" id="format" data-error="Select the program format">
+        <legend class="form__label">Format <span class="form__label-note">(required)</span></legend>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="format-1" type="radio" name="Format" value="E-learning" required><label class="form__choice-label" for="format-1">E-learning</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="format-2" type="radio" name="Format" value="Live or virtual workshop"><label class="form__choice-label" for="format-2">Live or virtual workshop</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="format-3" type="radio" name="Format" value="Blended"><label class="form__choice-label" for="format-3">Blended</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="format-4" type="radio" name="Format" value="Other" data-reveals="format-other-group"><label class="form__choice-label" for="format-4">Other</label></div>
+          <div class="form__group form__reveal" id="format-other-group">
+            <label class="form__label" for="format-other">Other format <span class="form__label-note" data-note-shown="(required)">(required if you picked “Other”)</span></label>
+            <input class="form__input" id="format-other" type="text" name="Format: other" data-error="Enter the other format">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form__group">
+        <label class="form__label" for="module-count">Number of modules or sessions <span class="form__label-note">(required)</span></label>
+        <p class="form__hint" id="module-count-hint">Count each module or live session once</p>
+        <input class="form__input form__input--narrow" id="module-count" type="text" inputmode="numeric" name="Number of modules or sessions" aria-describedby="module-count-hint" required data-error="Enter the number of modules or sessions" data-error-format="Number of modules or sessions must be a whole number, like 4">
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="total-time">Total time to complete <span class="form__label-note">(required)</span></label>
+        <p class="form__hint" id="total-time-hint">For example, 45 minutes or 2 half-days</p>
+        <input class="form__input" id="total-time" type="text" name="Total time to complete" aria-describedby="total-time-hint" required data-error="Enter the total time to complete">
+      </div>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-contents">
+      <h2 class="form__section-title" id="section-contents">2. Contents</h2>
+
+      <fieldset class="form__group form__fieldset" id="questions" data-error="Select how many quiz or test questions the program includes">
+        <legend class="form__label">How many quiz or test questions does the program include in total? <span class="form__label-note">(required)</span></legend>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="questions-1" type="radio" name="How many quiz or test questions does the program include in total?" value="None" required><label class="form__choice-label" for="questions-1">None</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="questions-2" type="radio" name="How many quiz or test questions does the program include in total?" value="1–15"><label class="form__choice-label" for="questions-2">1–15</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="questions-3" type="radio" name="How many quiz or test questions does the program include in total?" value="16–30"><label class="form__choice-label" for="questions-3">16–30</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="questions-4" type="radio" name="How many quiz or test questions does the program include in total?" value="31–60"><label class="form__choice-label" for="questions-4">31–60</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="questions-5" type="radio" name="How many quiz or test questions does the program include in total?" value="More than 60"><label class="form__choice-label" for="questions-5">More than 60</label></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group form__fieldset" id="media" data-error="Select how many minutes of video or audio the program includes">
+        <legend class="form__label">How many minutes of video or audio does it include in total? <span class="form__label-note">(required)</span></legend>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="media-1" type="radio" name="How many minutes of video or audio does it include in total?" value="None" required><label class="form__choice-label" for="media-1">None</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="media-2" type="radio" name="How many minutes of video or audio does it include in total?" value="Under 10"><label class="form__choice-label" for="media-2">Under 10</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="media-3" type="radio" name="How many minutes of video or audio does it include in total?" value="10–20"><label class="form__choice-label" for="media-3">10–20</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="media-4" type="radio" name="How many minutes of video or audio does it include in total?" value="21–40"><label class="form__choice-label" for="media-4">21–40</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="media-5" type="radio" name="How many minutes of video or audio does it include in total?" value="More than 40"><label class="form__choice-label" for="media-5">More than 40</label></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group form__fieldset" id="materials" aria-describedby="materials-hint" data-error="Select what else is part of your program, or select None of these">
+        <legend class="form__label">Which of the following are also part of your program? <span class="form__label-note">(required)</span></legend>
+        <p class="form__hint" id="materials-hint">Select all that apply</p>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="materials-1" type="checkbox" name="Which of the following are also part of your program?" value="Facilitator or leader guide"><label class="form__choice-label" for="materials-1">Facilitator or leader guide</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-2" type="checkbox" name="Which of the following are also part of your program?" value="Job aids, checklists or handouts"><label class="form__choice-label" for="materials-2">Job aids, checklists or handouts</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-3" type="checkbox" name="Which of the following are also part of your program?" value="Required readings or videos outside the program"><label class="form__choice-label" for="materials-3">Required readings or videos outside the program</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-4" type="checkbox" name="Which of the following are also part of your program?" value="Messages to learners before or after"><label class="form__choice-label" for="materials-4">Messages to learners before or after</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-5" type="checkbox" name="Which of the following are also part of your program?" value="Communications to managers or supervisors"><label class="form__choice-label" for="materials-5">Communications to managers or supervisors</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-6" type="checkbox" name="Which of the following are also part of your program?" value="Evaluation plan"><label class="form__choice-label" for="materials-6">Evaluation plan</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-7" type="checkbox" name="Which of the following are also part of your program?" value="Evaluation reports"><label class="form__choice-label" for="materials-7">Evaluation reports</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="materials-8" type="checkbox" name="Which of the following are also part of your program?" value="None of these" data-exclusive><label class="form__choice-label" for="materials-8">None of these</label></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-audience">
+      <h2 class="form__section-title" id="section-audience">3. Audience</h2>
+
+      <div class="form__group">
+        <label class="form__label" for="audience">Who takes the program? <span class="form__label-note">(required)</span></label>
+        <p class="form__hint" id="audience-hint">Roles or teams, for example new supervisors</p>
+        <input class="form__input" id="audience" type="text" name="Who takes the program?" aria-describedby="audience-hint" required data-error="Enter who takes the program">
+      </div>
+
+      <fieldset class="form__group form__fieldset" id="experience" data-error="Select how experienced they are in their role">
+        <legend class="form__label">How experienced are they in their role when they take it? <span class="form__label-note">(required)</span></legend>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="experience-1" type="radio" name="How experienced are they in their role when they take it?" value="New to the role" required><label class="form__choice-label" for="experience-1">New to the role</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="experience-2" type="radio" name="How experienced are they in their role when they take it?" value="Experienced"><label class="form__choice-label" for="experience-2">Experienced</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="experience-3" type="radio" name="How experienced are they in their role when they take it?" value="A mix"><label class="form__choice-label" for="experience-3">A mix</label></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-timing">
+      <h2 class="form__section-title" id="section-timing">4. Timing</h2>
+
+      <fieldset class="form__group form__fieldset" id="timing" aria-describedby="timing-hint" data-error="Select when people participate in the program">
+        <legend class="form__label">When do people participate in the program? <span class="form__label-note">(required)</span></legend>
+        <p class="form__hint" id="timing-hint">Select all that apply</p>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="timing-1" type="checkbox" name="When do people participate in the program?" value="On hire or role start"><label class="form__choice-label" for="timing-1">On hire or role start</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="timing-2" type="checkbox" name="When do people participate in the program?" value="Annually"><label class="form__choice-label" for="timing-2">Annually</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="timing-3" type="checkbox" name="When do people participate in the program?" value="After an incident"><label class="form__choice-label" for="timing-3">After an incident</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="timing-4" type="checkbox" name="When do people participate in the program?" value="Before a new system or process launches"><label class="form__choice-label" for="timing-4">Before a new system or process launches</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="timing-5" type="checkbox" name="When do people participate in the program?" value="Other" data-reveals="timing-other-group"><label class="form__choice-label" for="timing-5">Other</label></div>
+          <div class="form__group form__reveal" id="timing-other-group">
+            <label class="form__label" for="timing-other">Other timing <span class="form__label-note" data-note-shown="(required)">(required if you picked “Other”)</span></label>
+            <input class="form__input" id="timing-other" type="text" name="When do people participate: other" data-error="Enter the other timing">
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-requirements">
+      <h2 class="form__section-title" id="section-requirements">5. Requirements</h2>
+
+      <fieldset class="form__group form__fieldset" id="completion" aria-describedby="completion-hint" data-error="Select what someone needs to do to complete the program, or select No set requirement">
+        <legend class="form__label">What does someone need to do to complete the program successfully? <span class="form__label-note">(required)</span></legend>
+        <p class="form__hint" id="completion-hint">Select all that apply</p>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="completion-1" type="checkbox" name="What does someone need to do to complete the program successfully?" value="Pass a quiz or test" data-reveals="passing-score-group"><label class="form__choice-label" for="completion-1">Pass a quiz or test</label></div>
+          <div class="form__group form__reveal" id="passing-score-group">
+            <label class="form__label" for="passing-score">Passing score <span class="form__label-note" data-note-shown="(required)">(required if you picked “Pass a quiz or test”)</span></label>
+            <p class="form__hint" id="passing-score-hint">For example, 80% or 8 out of 10</p>
+            <input class="form__input form__input--narrow" id="passing-score" type="text" name="Passing score" aria-describedby="passing-score-hint" data-error="Enter the passing score">
+          </div>
+          <div class="form__choice"><input class="form__choice-input" id="completion-2" type="checkbox" name="What does someone need to do to complete the program successfully?" value="Finish every module or session"><label class="form__choice-label" for="completion-2">Finish every module or session</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="completion-3" type="checkbox" name="What does someone need to do to complete the program successfully?" value="Attend the full session"><label class="form__choice-label" for="completion-3">Attend the full session</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="completion-4" type="checkbox" name="What does someone need to do to complete the program successfully?" value="Pass a practical assessment or sign-off"><label class="form__choice-label" for="completion-4">Pass a practical assessment or sign-off</label></div>
+          <div class="form__choice"><input class="form__choice-input" id="completion-5" type="checkbox" name="What does someone need to do to complete the program successfully?" value="Other" data-reveals="completion-other-group"><label class="form__choice-label" for="completion-5">Other</label></div>
+          <div class="form__group form__reveal" id="completion-other-group">
+            <label class="form__label" for="completion-other">Other requirement <span class="form__label-note" data-note-shown="(required)">(required if you picked “Other”)</span></label>
+            <input class="form__input" id="completion-other" type="text" name="Requirement: other" data-error="Enter the other requirement">
+          </div>
+          <div class="form__choice"><input class="form__choice-input" id="completion-6" type="checkbox" name="What does someone need to do to complete the program successfully?" value="No set requirement" data-exclusive><label class="form__choice-label" for="completion-6">No set requirement</label></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group form__fieldset" id="regulation" data-error="Select whether the program meets a regulation, standard or policy">
+        <legend class="form__label">Does the program meet a regulation, standard or policy? <span class="form__label-note">(required)</span></legend>
+        <div class="form__choices">
+          <div class="form__choice"><input class="form__choice-input" id="regulation-1" type="radio" name="Does the program meet a regulation, standard or policy?" value="Yes" data-reveals="regulation-which-group" required><label class="form__choice-label" for="regulation-1">Yes</label></div>
+          <div class="form__group form__reveal" id="regulation-which-group">
+            <label class="form__label" for="regulation-which">Which one? <span class="form__label-note" data-note-shown="(required)">(required if you picked “Yes”)</span></label>
+            <p class="form__hint" id="regulation-which-hint">For example, a law or an internal policy</p>
+            <input class="form__input" id="regulation-which" type="text" name="Which one?" aria-describedby="regulation-which-hint" data-error="Enter which regulation, standard or policy">
+          </div>
+          <div class="form__choice"><input class="form__choice-input" id="regulation-2" type="radio" name="Does the program meet a regulation, standard or policy?" value="No"><label class="form__choice-label" for="regulation-2">No</label></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="form__section" aria-labelledby="section-else">
+      <h2 class="form__section-title" id="section-else">6. Anything else</h2>
+
+      <div class="form__group">
+        <label class="form__label" for="anything-else">Is there anything else you'd like me to know about your program?</label>
+        <p class="form__hint" id="anything-else-hint">For example, a planned update or a deadline</p>
+        <textarea class="form__input" id="anything-else" name="Is there anything else you'd like me to know about your program?" rows="5" aria-describedby="anything-else-hint"></textarea>
+      </div>
+    </section>
+
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+
+    <div class="form__group">
+      <button class="button" type="submit">Send</button>
+      <p class="form__send-error" id="send-error" role="alert" hidden>Your details weren't sent. Check your connection and select Send again.</p>
+      {% if site.data.settings.privacy_url %}
+      <p class="form__privacy"><a href="{{ site.data.settings.privacy_url | relative_url }}">Privacy policy</a></p>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<script src="{{ '/js/audit-intake.js' | relative_url }}" defer></script>

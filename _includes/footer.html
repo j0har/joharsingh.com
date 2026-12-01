@@ -14,7 +14,7 @@
         </div>
 
         <div class="footer__info">
-          <p class="copyright">{{ site.time | date: '%Y' }} &copy; {{ site.data.settings.title }}{% if site.data.settings.footer_tagline %} <span class="diamond-sep" aria-hidden="true"></span> {{ site.data.settings.footer_tagline }}{% endif %}</p>
+          <p class="copyright">{{ site.time | date: '%Y' }} &copy; {{ site.data.settings.title }}{% for link in site.data.settings.footer_legal_links %} <span class="copyright__item"><span class="diamond-sep" aria-hidden="true"></span> <a class="copyright__link" href="{{ link.url | relative_url }}">{{ link.title }}</a></span>{% endfor %}</p>
           <button class="top" type="button"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</button>
         </div>
 

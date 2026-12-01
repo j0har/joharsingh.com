@@ -136,6 +136,17 @@
   margin: 0;
 }
 
+// A separator and its link wrap together, so no line starts or ends on a bare diamond.
+.copyright__item {
+  white-space: nowrap;
+}
+
+// The base link underline is transparent; colouring it keeps it visible at rest, so these links read as links by more than colour (DESIGN → Links).
+.copyright__link {
+  font-weight: var(--fw-body-med);
+  text-decoration-color: var(--color-accent);
+}
+
 // Drawn with borders, so it survives forced-colours mode.
 .diamond-sep {
   display: inline-block;
@@ -149,7 +160,9 @@
 }
 
 // Scroll Button Top
+// Stays at the right edge when it wraps below the copyright line.
 .top {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
