@@ -136,10 +136,12 @@
 }
 
 .post-image-caption,
-.page-image-caption {
-  font-size: 12px;
-  margin-top: 12px;
-  line-height: 1;
+.page-image-caption,
+.image-caption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--color-label);
 
   a {
     font-weight: 700;

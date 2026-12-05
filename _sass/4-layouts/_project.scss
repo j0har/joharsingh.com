@@ -113,6 +113,20 @@
   }
 }
 
+.project-figure {
+  a {
+    display: block;
+  }
+
+  img {
+    display: block;
+  }
+
+  a:hover .image-caption {
+    color: var(--link-color-hover);
+  }
+}
+
 /* Next project */
 // The write-up's closing card, built from the portfolio card's parts (DESIGN → Project Page). Below 600px the image moves above the text, as on a portfolio card.
 .project-next {
