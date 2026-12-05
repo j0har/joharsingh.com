@@ -17,7 +17,7 @@ image_alt: "Mockup of The Jagged Frontier module and companion job-aid poster on
 
 Most of us, by now, have experienced the uneven terrain of AI capability. We've all encountered peaks and valleys in its performance. And we've probably all wondered where we can genuinely rely on AI at work.
 
-Researchers refer to the variable landscape of AI performance as the [jagged frontier](https://doi.org/10.1287/orsc.2025.21838). It's a spatial metaphor that explains how AI can improve performance for some tasks but also worsen it for others.
+Researchers refer to the variable landscape of AI performance as the [**Jagged Frontier**](https://doi.org/10.1287/orsc.2025.21838). It's a spatial metaphor that explains how AI can improve performance for some tasks but also worsen it for others.
 
 This project was designed to help people navigate this conceptual 'frontier' and answer the question: *where can you rely on AI?*
 
@@ -46,7 +46,7 @@ In order to target the skill gap at a time of need, the solution is designed to 
 
 This deployment decision bypasses typical administrative friction by making it accessible without a login or any LMS dependency. But in doing so, it neglects to track typical performance metrics, such as completion rates or test scores. Instead, the focus is on targeting AI literacy, critical thinking skills, and behaviour that cannot be quantified through those typical metrics.
 
-The module is framed around a lean and transferrable mental model for judging AI reliability. It asks learners to discern which side of the frontier a task falls on, based on their own ability to validate outputs and detect errors. The module then allows learners to practice its application across a series of realistic work scenarios and receive immediate feedback. It also includes two ways to carry the model into practice: a downloadable self-reflection exercise to apply it to one of their own work tasks, and a set of discussion prompts to encourage conversations about the jagged frontier with their team.
+The module is framed around a lean and transferrable mental model for judging AI reliability. It asks learners to discern which side of the frontier a task falls on, based on their own ability to validate outputs and detect errors. The module then allows them to practice its application across a series of realistic work scenarios and receive immediate feedback. It also includes two ways to carry the model into practice: a downloadable self-reflection exercise to apply it to one of their own work tasks, and a set of discussion prompts to encourage conversations about the jagged frontier with their team.
 
 ---
 
