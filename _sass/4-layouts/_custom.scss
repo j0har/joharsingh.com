@@ -5,6 +5,11 @@
 .project-content a {
   text-decoration-color: var(--color-accent);
   overflow-wrap: anywhere;
+
+  // Charcoal to burgundy is too slight a change to read as a response, so the underline carries it (DESIGN → Links).
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .new-tab-icon {

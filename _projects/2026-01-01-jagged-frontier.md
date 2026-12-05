@@ -5,7 +5,7 @@ summary: This AI literacy training helps professionals develop explicit judgemen
 meta_description: This AI literacy training helps professionals develop explicit judgement about where AI can perform most reliably for them.
 tools: Articulate Rise 360, Mighty for Rise, Affinity
 duration: 5-7 minutes
-features: Job aid, transfer support, deployable in the flow of work
+features: Mobile-responsive, job aid, transfer support
 demo_url: https://j0har.github.io/jagged-frontier/
 date: 2026-06-14
 order: 1
@@ -46,7 +46,7 @@ In order to target the skill gap at a time of need, the solution is designed to 
 
 This deployment decision bypasses typical administrative friction by making it accessible without a login or any LMS dependency. But in doing so, it neglects to track typical performance metrics, such as completion rates or test scores. Instead, the focus is on targeting AI literacy, critical thinking skills, and behaviour that cannot be quantified through those typical metrics.
 
-The module is framed around a lean and transferrable mental model for judging AI reliability. It asks learners to discern which side of the frontier a task falls on, based on their own ability to validate outputs and detect errors. The module presents the mental model and then allows learners to practice its application across a series of realistic work scenarios and receive immediate feedback. It also includes two ways to carry the model into practice: a downloadable self-reflection exercise to apply it to one of their own work tasks, and a set of discussion prompts to encourage conversations about the jagged frontier with their team.
+The module is framed around a lean and transferrable mental model for judging AI reliability. It asks learners to discern which side of the frontier a task falls on, based on their own ability to validate outputs and detect errors. The module then allows learners to practice its application across a series of realistic work scenarios and receive immediate feedback. It also includes two ways to carry the model into practice: a downloadable self-reflection exercise to apply it to one of their own work tasks, and a set of discussion prompts to encourage conversations about the jagged frontier with their team.
 
 ---
 
@@ -56,13 +56,13 @@ To produce a mobile-responsive solution that could be referenced in the flow of 
 
 Four of Mighty's features were selected for this project:
 
-1. Mighty's Custom Code Block was used to build an animated splash screen to represent the subtle and shifting terrain of the jagged frontier.
+1. Mighty's **Custom Code Block** was used to build an animated splash screen to represent the subtle and shifting terrain of the jagged frontier.
 
-2. Mighty's Transition Blocks were applied to create the visual appearance of a seamless background with its edges shifting subtly as you scroll through a continuous scrolling experience. Together with the splash screen, they establish a landscape and atmosphere to represent the uneven terrain that learners are conceptually navigating.
+2. Mighty's **Transition Blocks** were applied to create the visual appearance of a seamless background with its edges shifting subtly as you scroll through a continuous scrolling experience. Together with the splash screen, they establish a landscape and atmosphere to represent the uneven terrain that learners are conceptually navigating.
 
-3. Mighty's Reflection Block was used to build a lightweight transfer mechanism for learners to consider how they'll apply the mental model in their own work. The block allows learners to reflect on a question, craft a written response, and locally download it as a PDF reference.
+3. Mighty's **Reflection Block** was used to build a lightweight transfer mechanism for learners to consider how they'll apply the mental model in their own work. The block allows learners to reflect on a question, craft a written response, and locally download it as a PDF reference.
 
-4. Mighty's Rich Text Editor was also used to customize and gain more control over the typography used in the module.
+4. Mighty's **Rich Text Editor** was also used to customize and gain more control over the typography used in the module.
 
 ---
 
