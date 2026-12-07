@@ -46,6 +46,9 @@
   }
 }
 
+// Below this viewport height the details box isn't sticky, so a box taller than the screen never has its foot out of reach; raise it if the box grows.
+$details-sticky-min-height: 600px;
+
 // Write-up left, details right; one column below the desktop break, details first.
 .project-body {
   display: grid;
@@ -66,6 +69,12 @@
 .project-details {
   grid-area: details;
   height: auto;
+
+  // Beside the write-up it stays in view, so the details and any demo stay in reach; only where the whole box fits the screen.
+  @media (min-width: #{$desktop + 1}) and (min-height: $details-sticky-min-height) {
+    position: sticky;
+    top: var(--space-5);
+  }
 
   .project-details__title {
     margin: 0 0 var(--space-3);
@@ -128,9 +137,9 @@
 }
 
 /* Next project */
-// The write-up's closing card, built from the portfolio card's parts (DESIGN → Project Page). Below 600px the image moves above the text, as on a portfolio card.
+// The page's closing card, full width below the write-up and details, built from the portfolio card's parts (DESIGN → Project Page). Below 600px the image moves above the text, as on a portfolio card.
 .project-next {
-  margin-top: var(--space-6);
+  margin-bottom: var(--space-6);
 }
 
 .project-next__card {
