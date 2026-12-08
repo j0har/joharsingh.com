@@ -163,9 +163,14 @@ $details-sticky-min-height: 600px;
   }
 }
 
-// A column, so the card link's `margin-top: auto` sets it at the card's foot, as on a portfolio card.
+// The image sets the card's height, so the text sits centred beside it with the link close under the summary; a lone card has no neighbours whose links its own must line up with.
 .project-next__text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   min-width: 0;
+
+  .card-link {
+    margin-top: var(--space-3);
+  }
 }
