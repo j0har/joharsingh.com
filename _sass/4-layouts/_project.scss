@@ -112,6 +112,11 @@ $details-sticky-min-height: 600px;
   min-width: 0;
   color: var(--text-color);
 
+  // A grid item keeps its last child's bottom margin, so the write-up would end lower than the details box.
+  > :last-child {
+    margin-bottom: 0;
+  }
+
   img, .js-reframe {
     border-radius: var(--radius-md);
     overflow: hidden;
