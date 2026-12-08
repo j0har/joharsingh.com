@@ -43,6 +43,7 @@
 
 .widget-footer__desc {
   max-width: 480px;
+  text-wrap: pretty;
   margin-bottom: var(--space-3);
 }
 

@@ -15,15 +15,15 @@ hero_image: '/images/Selkie-background.webp'
   </div>
   <form class="form" action="{% if site.data.settings.contact.formspree_id %}https://formspree.io/f/{{site.data.settings.contact.formspree_id}}{% else %}#{% endif %}" method="POST">
     <div class="form__group">
-      <label class="form__label" for="form-name">Name</label>
+      <label class="form__label" for="form-name">Name <span class="form__label-note">(required)</span></label>
       <input class="form__input" id="form-name" type="text" name="name" autocomplete="name" required>
     </div>
     <div class="form__group">
-      <label class="form__label" for="form-email">Email</label>
+      <label class="form__label" for="form-email">Email <span class="form__label-note">(required)</span></label>
       <input class="form__input" id="form-email" type="email" name="_replyto" autocomplete="email" required>
     </div>
     <div class="form__group">
-      <label class="form__label" for="form-service">Service sought <span class="form__label-note">(optional)</span></label>
+      <label class="form__label" for="form-service">Service sought</label>
       <div class="form__select">
         <select class="form__input" id="form-service" name="service_sought">
           <option value="">Choose one</option>
@@ -36,7 +36,7 @@ hero_image: '/images/Selkie-background.webp'
       </div>
     </div>
     <div class="form__group">
-      <label class="form__label" for="form-timeline">Timeline <span class="form__label-note">(optional)</span></label>
+      <label class="form__label" for="form-timeline">Timeline</label>
       <div class="form__select">
         <select class="form__input" id="form-timeline" name="timeline">
           <option value="">Choose one</option>
@@ -48,7 +48,7 @@ hero_image: '/images/Selkie-background.webp'
       </div>
     </div>
     <div class="form__group">
-      <label class="form__label" for="form-budget">Budget range <span class="form__label-note">(optional)</span></label>
+      <label class="form__label" for="form-budget">Budget range</label>
       <div class="form__select">
         <select class="form__input" id="form-budget" name="budget">
           <option value="">Choose one</option>
@@ -60,12 +60,15 @@ hero_image: '/images/Selkie-background.webp'
       </div>
     </div>
     <div class="form__group">
-      <label class="form__label" for="form-text">Message</label>
+      <label class="form__label" for="form-text">Message <span class="form__label-note">(required)</span></label>
       <textarea class="form__input" id="form-text" name="text" rows="8" required></textarea>
     </div>
     <input type="text" name="_gotcha" style="display:none">
     <div class="form__group">
       <button class="button" type="submit">Send message</button>
+      {% if site.data.settings.privacy_url %}
+      <p class="form__privacy"><a href="{{ site.data.settings.privacy_url | relative_url }}">Privacy policy</a></p>
+      {% endif %}
     </div>
   </form>
 </div>
