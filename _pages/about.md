@@ -13,13 +13,11 @@ hero_image: '/images/Selkie-background.webp'
 }
 </style>
 
-Hi, I'm Johar (_rhymes with "go far"_). I'm a nerd with a sixth-sense for instructional design and a knack for solving training problems.
+Hi, I'm Johar (rhymes with 'go far'). I help organizations build capability through outcome-oriented learning solutions.
 
-I recognize that people have less time and bandwidth to develop the skills they need to succeed. They need to get more value-per-minute from their learning experiences.
+I believe that busy professionals would rather learn by practicing new skills than by passively processing information. So, I strategically design training that enables people to apply the skills they need to succeed.
 
-That value won't come from continuing to deliver cheap and ubiquitous information. It comes from a more strategic and efficient approach to the design of training.
-
-When you're ready to start designing learning differently, I can help. I offer a range of [strategic services]({{ '/services/' | relative_url }}) that help build capability and improve performance outcomes.
+When you're ready to stop pushing content and start designing practical solutions, [get in touch]({{ '/contact/' | relative_url }}). I offer a range of [services]({{ '/services/' | relative_url }}) that reduce friction and improve performance outcomes for your people.
 
 ---
 
@@ -38,6 +36,17 @@ I have a BSc in Psychology and an MA in Curriculum Studies and Teacher Developme
 {: .cert-list}
 
 Before my time in corporate L&D, I spent a decade as a nomadic adult educator and facilitator. I taught English at a University in South Korea, trained and certified yoga teachers internationally, and was once a local ambassador for Lululemon.
+
+<div class="photo-pair">
+  <figure>
+    <img class="no-lightense" src="{{ '/images/johar-lululemon.webp' | relative_url }}" alt="Johar smiling in a yoga arm balance, legs crossed and lifted off a rock beside open water" width="480" height="480">
+    <figcaption class="image-caption">Lululemon Ambassador Photo</figcaption>
+  </figure>
+  <figure>
+    <img class="no-lightense" src="{{ '/images/selkie-waterfall.webp' | relative_url }}" alt="Selkie, a white Westie in a black dog suit, standing on a rock in front of a waterfall" width="768" height="768">
+    <figcaption class="image-caption">Selkie the Westie</figcaption>
+  </figure>
+</div>
 
 ---
 
