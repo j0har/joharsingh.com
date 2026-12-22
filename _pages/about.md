@@ -3,7 +3,7 @@ layout: page
 title: About
 meta_title: About — Johar Singh
 permalink: /about/
-meta_description: I'm a nerd with a sixth-sense for instructional design and a knack for creating targeted training solutions.
+meta_description: I help organizations build capability through outcome-oriented learning solutions.
 hero_image: '/images/Selkie-background.webp'
 ---
 
