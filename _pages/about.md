@@ -23,9 +23,9 @@ When you're ready to stop pushing content and start designing practical solution
 
 ### Background
 
-I'm a full-stack L&D professional with over a decade of experience managing the end-to-end development of professional training in the occupational health and safety, healthcare, and social services sectors.
+I'm a full-cycle instructional systems designer with over a decade of experience managing the end-to-end development of professional training in the occupational health and safety, healthcare, and social services sectors.
 
-I've developed accredited training in all formats (digital, hybrid, and instructor-led) across a variety of regulated industries, including pharmacy, child welfare, transportation, utilities, and construction.
+I've developed training programs in all formats (digital, hybrid, and instructor-led) across a range of regulated industries, including pharmacy, child welfare, transportation, electrical utilities, and construction.
 
 I have a BSc in Psychology and an MA in Curriculum Studies and Teacher Development and hold the following professional designations:
 
