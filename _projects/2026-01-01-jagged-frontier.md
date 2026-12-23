@@ -52,7 +52,7 @@ The module is framed around a lean and transferrable mental model for judging AI
 
 ## The Key Decisions
 
-To produce a mobile-responsive solution that could be referenced in the flow of work, I chose to develop in Articulate Rise and extend its capabilities using Maestro's [Mighty for Rise](https://designwithmighty.com/features) plugin.
+To produce a mobile-responsive solution that could be referenced in the flow of work, I chose to develop in [Articulate Rise](https://www.articulate.com/360/rise/) and extend its capabilities using Maestro's [Mighty for Rise](https://designwithmighty.com/features) plugin.
 
 Four of Mighty's features were selected for this project:
 
@@ -68,4 +68,4 @@ Four of Mighty's features were selected for this project:
 
 ## References
 
-Dell’Acqua, F., McFowland, E., Mollick, E. R., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality. Organization Science, 37(2), 403–423. [https://doi.org/10.1287/orsc.2025.21838](https://doi.org/10.1287/orsc.2025.21838)
+Dell’Acqua, F., McFowland, E., Mollick, E. R., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality. *Organization Science, 37*(2), 403–423. [https://doi.org/10.1287/orsc.2025.21838](https://doi.org/10.1287/orsc.2025.21838)
