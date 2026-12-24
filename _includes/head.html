@@ -4,7 +4,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Favicon -->
+  <link rel="icon" href="{{ '/images/favicon/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ '/images/favicon/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/images/favicon/apple-touch-icon-180.png' | relative_url }}">
 
   <title>{% if page.meta_title %}{{ page.meta_title }}{% elsif page.title %}{{ page.title }} — {{ site.data.settings.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
   <meta name="description" content="{% if page.meta_description %}{{ page.meta_description | strip_html | strip_newlines | truncate: 160 | xml_escape }}{% elsif page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 | xml_escape }}{% else %}{{ site.data.settings.description | xml_escape }}{% endif %}">
